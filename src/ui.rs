@@ -15,7 +15,7 @@ fn render_grid(frame: &mut Frame, area: Rect, app: &App) {
     
     let grid_block = Block::default()
         .borders(Borders::ALL)
-        .title("Game of Life");
+        .title(format!("Timer: {}s", app.timer.as_secs()));
     
     let inner_area = grid_block.inner(area);
     frame.render_widget(grid_block, area);
@@ -32,7 +32,9 @@ fn render_grid(frame: &mut Frame, area: Rect, app: &App) {
                 height: cell_height as u16,
             };
             
-            let cell_color = if ((x/cell_width) + y) % 2==0 {
+            let cell_color = if app.grid[row_idx as usize][col_idx as usize] {
+                Color::Black
+            } else if ((x/cell_width) + y) % 2==0 {
                 Color::Rgb(255, 255, 255)
             } else {
                 Color::Rgb(220, 220, 220)
